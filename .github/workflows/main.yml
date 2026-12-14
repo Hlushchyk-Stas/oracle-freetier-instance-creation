@@ -1,0 +1,34 @@
+name: OCI ARM Instance Hunter
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+
+jobs:
+  create-instance:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Create config files from Secrets
+        run: |
+          printf "%s\n" "${{ secrets.OCI_CONFIG }}" > oci_config
+          printf "%s\n" "${{ secrets.OCI_KEY }}" > oci_key.pem
+          printf "%s\n" "${{ secrets.OCI_ENV }}" > oci.env
+          printf "%s\n" "${{ secrets.SSH_PUB_KEY }}" > id_rsa.pub
+          chmod 600 oci_key.pem
+
+      - name: Run OCI script (3 minutes per run)
+        run: |
+          timeout 180 python3 main.py || true
