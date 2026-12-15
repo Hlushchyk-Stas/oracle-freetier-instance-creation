@@ -31,4 +31,4 @@ jobs:
 
       - name: Run OCI script (3 minutes per run)
         run: |
-          timeout 25 python3 - u main.py || true
+          timeout 25 python3 -u main.py || true
