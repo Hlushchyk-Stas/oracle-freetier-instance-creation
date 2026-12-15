@@ -31,7 +31,7 @@ jobs:
 
       - name: Run OCI script
         run: |
-          timeout 190 python3 -u main.py || true
+          timeout 185 python3 -u main.py || true
           cat *.log || true
 
 
