@@ -29,6 +29,9 @@ jobs:
           printf "%s\n" "${{ secrets.SSH_PUB_KEY }}" > id_rsa.pub
           chmod 600 oci_key.pem
 
-      - name: Run OCI script (3 minutes per run)
+      - name: Run OCI script
         run: |
           timeout 25 python3 -u main.py || true
+          cat *.log || true
+
+
